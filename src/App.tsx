@@ -20,7 +20,7 @@ function App() {
               <Route
                 key={t.path}
                 path={t.path}
-                element={<TablePage key={t.table} table={t.table} label={t.label} />}
+                element={<TablePage key={t.table} table={t.table} label={t.label} filterTable={t.filterTable} filterColumn={t.filterColumn} />}
               />
             ))}
           </Route>

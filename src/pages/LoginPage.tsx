@@ -13,7 +13,7 @@ function LoginPage() {
       e.preventDefault()
       const error = await signIn(email, password)
       if (error) {
-        console.log(error)
+        //console.log(error)
         //setError(error)
       } else {
         navigate("/home", { replace: true })
