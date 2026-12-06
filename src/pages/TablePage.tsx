@@ -19,7 +19,7 @@ function TablePage({ table, label, filterTable, filterColumn }: Props) {
 
     if (error) return <p>Couldn't load {label}</p>
     return <>
-        <Filter filterData={filterData} currentFilter={filterValue} onChange={setFilterValue} />
+        <Filter filterData={filterData} filterTable={filterTable} onChange={setFilterValue} />
         <SimpleBarChart days={data} name={label} />
     </>
 }

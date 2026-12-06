@@ -5,16 +5,17 @@ type DBStructure = {
 }
 type Props = {
     filterData: DBStructure[],
-    currentFilter: string,
+    filterTable: string,
     onChange: (value: string) => void
 }
-const Filter = ({filterData, currentFilter, onChange}: Props) => {
+const Filter = ({filterData, filterTable, onChange}: Props) => {
 
-    if (filterData.length === 0) return <p>No users yet</p>
+    if (!filterTable) return;
+    if (filterTable && filterData.length === 0) return <p>No {filterTable} yet</p>
 
     return (
         <select name="filter" onChange={(e) => {onChange(e.target.value)}}>
-            <option value="">All users</option>
+            <option value="">All {filterTable}</option>
             { filterData.map(data => (
                 <option key={data.id} value={data.id}>{data.display_name}</option>
             )) }
