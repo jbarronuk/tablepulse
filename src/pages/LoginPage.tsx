@@ -11,12 +11,13 @@ function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
       e.preventDefault()
-      const error = await signIn(email, password)
-      if (error) {
-        //console.log(error)
-        //setError(error)
+      setError("")
+
+      const signInError = await signIn(email, password)
+      if (signInError) {
+        setError(signInError.message)
       } else {
-        navigate("/home", { replace: true })
+        navigate("/", { replace: true })
       }
   }
   return (
@@ -26,7 +27,7 @@ function LoginPage() {
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder='Email' />
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder='Password' />
           <button type="submit">Sign In</button>
-          { error }
+          { error && <p>{error}</p> }
         </form>
       </section>
     </>

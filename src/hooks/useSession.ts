@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react'
 
 export function useSession() {
     const [session, setSession] = useState<Session | null>(null)
-    const [loading, setLoading] = useState<Boolean>(true)
+    const [loading, setLoading] = useState<boolean>(true)
 
     useEffect(() => {
         supabase.auth.getSession().then(({ data }) => {
             setSession(data.session)
+        }).finally(() => {
             setLoading(false)
         })
 
@@ -20,7 +21,8 @@ export function useSession() {
     }, [])
 
     async function signOut() {
-        await supabase.auth.signOut()
+        const { error } = await supabase.auth.signOut()
+        return error
     }
     async function signIn(email: string, password: string) {
         const { error } = await supabase.auth.signInWithPassword({ email, password })

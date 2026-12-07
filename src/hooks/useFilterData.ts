@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react"
 import { supabase } from '../lib/supabase'
 
+const toMessage = (err: unknown) =>
+    err instanceof Error ? err.message : String(err)
+
+type Row = { id: string; display_name: string }
+
 export function useFilterData(filterTable: string) {
     
     const [error, setError] = useState<string | null>(null)
-    const [loading, setLoading] = useState(true)
-    const [filterData, setFilterData] = useState<Array[]>([])
+    const [loading, setLoading] = useState(false)
+    const [filterData, setFilterData] = useState<Row[]>([])
 
     useEffect(() => {
         if (!filterTable) {
@@ -20,22 +25,24 @@ export function useFilterData(filterTable: string) {
             setError(null)
 
             try {
-                const { data: filterData, error } = await supabase
+                const { data: rows, error } = await supabase
                     .from(filterTable)
                     .select('id, display_name');
 
-                setFilterData(filterData)
+                if (error) throw error
+
+                if (!cancelled) setFilterData(rows)
 
             } catch (err) {
-                console.error('useDailyCounts:', err)
+                console.error('useFilterData:', err)
                 if (!cancelled) setError(toMessage(err))
             } finally {
                 if (!cancelled) setLoading(false)
             }
         }
         load()
-        return () => { console.log("error") }
-    }, [])
+        return () => { cancelled = true }
+    }, [filterTable])
 
-    return { filterData, error }
+    return { filterData, error, loading }
 }

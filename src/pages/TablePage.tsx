@@ -14,16 +14,23 @@ type Props = {
 function TablePage({ table, label, filterTable, filterColumn }: Props) {
     const [filterValue, setFilterValue] = useState<string>('')
 
-    const { data, error, loading } = useDailyCounts(table, filterColumn, filterValue, 30)
-    const { filterData, error: userError } = useFilterData(filterTable)
+    const { data, error, loading } = useDailyCounts(table, filterColumn, filterValue)
+    const { filterData, error: filterError } = useFilterData(filterTable)
 
-    if (error) return <p>Couldn't load {label}</p>
-    if (loading && data.length === 0) return <p>Loading...</p>
-    
-    return <>
-        <Filter filterData={filterData} filterTable={filterTable} onChange={setFilterValue} />
-        <SimpleBarChart days={data} name={label} />
-    </>
+    let chart
+    if (error) chart = <p>Couldn't load {label}</p>
+    else if (loading && data.length === 0) chart = <p>Loading...</p>
+    else chart = <SimpleBarChart days={data} name={label} />
+
+    { filterTable && (
+        filterError
+            ? <p>Couldn't load filter options</p>
+            : <Filter filterData={filterData} filterTable={filterTable} value={filterValue} onChange={setFilterValue} />
+    )}
+    //<Filter filterData={filterData} filterTable={filterTable} onChange={setFilterValue} />
+        
+
+    return chart
 }
 
 export default TablePage
