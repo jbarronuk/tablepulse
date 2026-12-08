@@ -3,6 +3,7 @@ import SimpleBarChart from "../components/BarChart"
 import { useDailyCounts } from "../hooks/useDailyCounts"
 import { useFilterData } from "../hooks/useFilterData"
 import Filter from "../components/Filter"
+import ErrorMessage from "../components/ErrorMessage"
 
 type Props = {
     table: string
@@ -18,19 +19,18 @@ function TablePage({ table, label, filterTable, filterColumn }: Props) {
     const { filterData, error: filterError } = useFilterData(filterTable)
 
     let chart
-    if (error) chart = <p>Couldn't load {label}</p>
+    if (error) chart = <ErrorMessage message={'Couldn\'t load ${label}'} />
     else if (loading && data.length === 0) chart = <p>Loading...</p>
     else chart = <SimpleBarChart days={data} name={label} />
 
-    { filterTable && (
-        filterError
-            ? <p>Couldn't load filter options</p>
-            : <Filter filterData={filterData} filterTable={filterTable} value={filterValue} onChange={setFilterValue} />
-    )}
-    //<Filter filterData={filterData} filterTable={filterTable} onChange={setFilterValue} />
-        
-
-    return chart
+    return <>
+        { filterTable && (
+            filterError
+                ? <ErrorMessage message={'Couldn\'t load filter options'} />
+                : <Filter filterData={filterData} filterTable={filterTable} value={filterValue} onChange={setFilterValue} />
+        )}
+        <div className="chart-area">{chart}</div>
+    </>
 }
 
 export default TablePage

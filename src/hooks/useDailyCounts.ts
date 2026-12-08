@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react"
 import { supabase } from '../lib/supabase'
-
-const toMessage = (err: unknown) =>
-    err instanceof Error ? err.message : String(err)
+import { toMessage } from "../lib/errors"
 
 type CountPoint = { label: string; count: number }
 

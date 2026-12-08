@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react"
 import { supabase } from '../lib/supabase'
+import { toMessage } from "../lib/errors"
 
-const toMessage = (err: unknown) =>
-    err instanceof Error ? err.message : String(err)
-
-type Row = { id: string; display_name: string }
+export type Row = { id: string; display_name: string }
 
 export function useFilterData(filterTable: string) {
     

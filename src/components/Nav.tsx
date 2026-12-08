@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { useSession } from "../hooks/useSession"
 import { tables } from "../config/tables"
 import { useState } from "react"
+import ErrorMessage from "./ErrorMessage"
 
 function Nav() {
 
@@ -26,7 +27,7 @@ function Nav() {
               ? <span> | <button className="link-button" onClick={handleLogout}>Logout</button></span>
               : <span> | <Link to="/login">Login</Link></span>
           )}
-          { error && <span> | { error }</span>}
+          { error && <ErrorMessage message={error} /> }
         </nav>
     )
 }
