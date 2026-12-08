@@ -45,7 +45,7 @@ function LoginPage() {
           </label>
           
           <button type="submit" disabled={submitting}>{submitting ? "Signing in..." : "Sign In"}</button>
-          { error && <ErrorMessage message={error} }
+          { error && <ErrorMessage message={error} /> }
         </form>
       </section>
     </>

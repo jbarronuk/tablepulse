@@ -12,7 +12,6 @@ export function useFilterData(filterTable: string) {
 
     useEffect(() => {
         if (!filterTable) {
-            setFilterData([])
             return
         }
 
